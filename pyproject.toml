@@ -1,0 +1,26 @@
+[project]
+name = "bixi"
+version = "0.1.0"
+description = "Which BIXI stations lose or gain the most bikes at rush hour, and does the pattern hold?"
+readme = "README.md"
+authors = [
+    { name = "Bao Nguyen", email = "nnb0501@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "jupyterlab>=4.7.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "pytest>=9.2.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+]
+
+[project.scripts]
+bixi = "bixi:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
