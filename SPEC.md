@@ -27,7 +27,7 @@ The result is one sentence (it held, partly held, or did not hold) backed by a r
 | Net flow | Departures minus arrivals, for one station in one window. **Positive means the station lost bikes.** Label charts "bikes lost" and "bikes gained", because the sign is easy to misread. |
 | Average net flow | Total net flow divided by **all** counted weekdays in the month. A weekday with no trips counts as 0. |
 | Net flow share | Net flow divided by (departures + arrivals). Shows whether a big gap only means a big station. |
-| Morning, evening | 07:00-10:00 and 16:00-19:00 Montreal time. Start included, end excluded. Adjust once, using September only, in 3A. |
+| Morning, evening | 07:00-10:00 and 16:00-19:00 Montreal time. Start included, end excluded. The morning window is final (decided 2026-12-31, after September's hourly chart). The evening one can be adjusted once, using September only, in 3A. |
 | Counted weekdays | September: 20 (21 minus Labour Day, Sept 2). October: 22 (23 minus Thanksgiving, Oct 14). |
 | Eligible station | At least 10 departures + arrivals per counted weekday in that window, in September *(proposed)*. Stops tiny stations from distorting shares and rank correlation. |
 
@@ -41,7 +41,7 @@ Departures use the start time. Arrivals use the end time. One trip can therefore
 - **Columns used:** `STARTSTATIONNAME`, `STARTSTATIONLATITUDE`, `STARTSTATIONLONGITUDE`, `STARTTIMEMS`, and the matching `END...` columns. Borough (`...ARRONDISSEMENT`) is optional.
 - **Not in the file:** station ID, member type, truck moves, riders who found no bike.
 - **Missing values in September:** 11,847 trips have no end station, coordinates or time. No start values are missing.
-- **Very short and long trips are still in the file.** The source says trips under 1 minute or over 2 hours are excluded, but September has 30,236 under 1 minute (29,099 of them back to the same station) and 5,321 over 2 hours. Decide in 2A whether to drop them.
+- **Very short and long trips are still in the file.** The source says trips under 1 minute or over 2 hours are excluded, but September has 30,236 under 1 minute (29,099 of them back to the same station) and 5,321 over 2 hours. Both are dropped, which applies the source's own rule (decided 2026-12-31, from September only). Trips of exactly 1 minute or 2 hours stay.
 - **Not a real station:** `Cyclo PBSC`, with coordinates 0, 0, ends 3 September trips. Handle it in 2B.
 
 **Month boundaries, in raw milliseconds.** Months start at midnight in Montreal, which is 04:00 UTC. Filter on these when saving a month, or four hours of trips land in the wrong month.
@@ -133,7 +133,7 @@ Five stages, split into 11 steps. Hours are caps, not estimates, and total 30. A
 |---|---|---|---|
 | **1A. Set up** | Public repo, environment, `.gitignore`, this file | A fresh clone installs, the notebook imports every library, and `git status` ignores a test file in `data/` | 1 h |
 | **1B. Load September** | Read in chunks, keep needed columns, filter with section 4's boundaries, save Parquet | You can state the row count, date range and missing values per column, and the count is above 2 million | 3 h |
-| **2A. Fix times and gaps** | Convert UTC to `America/Toronto`. Drop trips missing a station or time. Decide what to do with trips under 1 minute or over 2 hours. | The hourly weekday chart shows believable morning and evening peaks, and the notebook states how many trips were dropped and why | 3 h |
+| **2A. Fix times and gaps** | Convert UTC to `America/Toronto`. Drop trips missing a station or time. Drop trips under 1 minute or over 2 hours. | The hourly weekday chart shows believable morning and evening peaks, and the notebook states how many trips were dropped and why | 3 h |
 | **2B. Settle station identity** | Look for one name at several places, and several names at one place | Every suspect pair is listed with a decision (merge or keep), and the rule is a function in the code | 3 h |
 | **3A. Compute net flow** | One function: trips in, one row per station, date and window out | Tests pass on a tiny made-up table with known answers, and the windows are final | 3 h |
 | **3B. Rank stations** | Average, apply eligibility, rank by net flow, show share beside it | You have top 10 losing and gaining lists for both windows, and one station matches a count done by hand | 3 h |
