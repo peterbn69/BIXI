@@ -24,7 +24,7 @@ uv sync
 uv run jupyter lab
 ```
 
-The trip data is not in this repository. Download the 2024 file from [BIXI open data](https://bixi.com/en/open-data/) and put it in a folder named `data/`.
+The trip data is not in this repository. Download the 2024 file from [BIXI open data](https://bixi.com/en/open-data/) and save it as `data/OpenData2024.zip`. Leave it zipped.
 
 ## Limits
 

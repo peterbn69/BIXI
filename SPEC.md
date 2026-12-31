@@ -36,10 +36,13 @@ Departures use the start time. Arrivals use the end time. One trip can therefore
 ## 4. Data
 
 - **Source:** 2024 file from [BIXI open data](https://bixi.com/en/open-data/). License CC BY 4.0, so credit BIXI Montréal.
-- **Size:** about 13 million trips in 2024, more than 2 million in September.
+- **File:** the ZIP (500 MB) holds one CSV, `DonneesOuvertes (2).csv` (2.6 GB unzipped). Read it in chunks through `zipfile`, without unzipping. Giving pandas the ZIP's path instead loads the whole file into memory (about 5 GB). Rows are not sorted by time, so every chunk must be read.
+- **Size:** 13,275,326 trips in 2024, of which 2,013,156 started in September (before cleaning).
 - **Columns used:** `STARTSTATIONNAME`, `STARTSTATIONLATITUDE`, `STARTSTATIONLONGITUDE`, `STARTTIMEMS`, and the matching `END...` columns. Borough (`...ARRONDISSEMENT`) is optional.
 - **Not in the file:** station ID, member type, truck moves, riders who found no bike.
-- **Already removed by BIXI:** trips under 1 minute or over 2 hours.
+- **Missing values in September:** 11,847 trips have no end station, coordinates or time. No start values are missing.
+- **Very short and long trips are still in the file.** The source says trips under 1 minute or over 2 hours are excluded, but September has 30,236 under 1 minute (29,099 of them back to the same station) and 5,321 over 2 hours. Decide in 2A whether to drop them.
+- **Not a real station:** `Cyclo PBSC`, with coordinates 0, 0, ends 3 September trips. Handle it in 2B.
 
 **Month boundaries, in raw milliseconds.** Months start at midnight in Montreal, which is 04:00 UTC. Filter on these when saving a month, or four hours of trips land in the wrong month.
 
@@ -48,7 +51,7 @@ Departures use the start time. Arrivals use the end time. One trip can therefore
 | September 2024 | 1725163200000 | 1727755200000 |
 | October 2024 | 1727755200000 | 1730433600000 |
 
-**Check in 1B, not yet confirmed:** the number and names of CSV files in the ZIP, the unzipped size, and that times really are milliseconds in UTC.
+**Confirmed in 1B:** times are milliseconds in UTC. Read that way, the weekday peaks fall at 08:00 and 17:00 in Montreal, and the raw peaks move one hour earlier when daylight saving time starts in March.
 
 ## 5. Tech stack
 
@@ -130,7 +133,7 @@ Five stages, split into 11 steps. Hours are caps, not estimates, and total 30. A
 |---|---|---|---|
 | **1A. Set up** | Public repo, environment, `.gitignore`, this file | A fresh clone installs, the notebook imports every library, and `git status` ignores a test file in `data/` | 1 h |
 | **1B. Load September** | Read in chunks, keep needed columns, filter with section 4's boundaries, save Parquet | You can state the row count, date range and missing values per column, and the count is above 2 million | 3 h |
-| **2A. Fix times and gaps** | Convert UTC to `America/Toronto`. Drop trips missing a station or time. | The hourly weekday chart shows believable morning and evening peaks, and the notebook states how many trips were dropped and why | 3 h |
+| **2A. Fix times and gaps** | Convert UTC to `America/Toronto`. Drop trips missing a station or time. Decide what to do with trips under 1 minute or over 2 hours. | The hourly weekday chart shows believable morning and evening peaks, and the notebook states how many trips were dropped and why | 3 h |
 | **2B. Settle station identity** | Look for one name at several places, and several names at one place | Every suspect pair is listed with a decision (merge or keep), and the rule is a function in the code | 3 h |
 | **3A. Compute net flow** | One function: trips in, one row per station, date and window out | Tests pass on a tiny made-up table with known answers, and the windows are final | 3 h |
 | **3B. Rank stations** | Average, apply eligibility, rank by net flow, show share beside it | You have top 10 losing and gaining lists for both windows, and one station matches a count done by hand | 3 h |
