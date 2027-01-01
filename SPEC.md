@@ -30,7 +30,7 @@ The result is one sentence (it held, partly held, or did not hold) backed by a r
 | Net flow share | Net flow divided by (departures + arrivals). Shows whether a big gap only means a big station. |
 | Morning, evening | 07:00-10:00 and 16:00-19:00 Montreal time. Start included, end excluded. Both windows are final, decided from September only: morning on 2026-12-31, evening on 2027-01-01. |
 | Counted weekdays | September: 20 (21 minus Labour Day, Sept 2). October: 22 (23 minus Thanksgiving, Oct 14). |
-| Eligible station | At least 10 departures + arrivals per counted weekday in that window, in September *(proposed)*. Stops tiny stations from distorting shares and rank correlation. |
+| Eligible station | At least 10 departures + arrivals per counted weekday in that window, in September (decided 2027-01-01, from September only). Stops tiny stations from distorting shares and rank correlation. |
 
 Departures use the start time. Arrivals use the end time. One trip can therefore count in a window at one end only.
 

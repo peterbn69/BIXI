@@ -4,6 +4,7 @@ import pytest
 from bixi.clean import clean, is_counted_weekday
 from bixi.flow import net_flow
 from bixi.load import COLUMNS, load_month, month_bounds
+from bixi.rank import average_flow, top_stations
 from bixi.stations import find_stations, merge_stations
 
 # Copied from SPEC.md, section 4.
@@ -442,3 +443,70 @@ def test_net_flow_returns_whole_numbers_and_leaves_the_trips_alone():
     for column in ["departures", "arrivals", "net_flow"]:
         assert pd.api.types.is_integer_dtype(flow[column])
     pd.testing.assert_frame_equal(trips, before)
+
+
+def make_flow(rows):
+    """Build a table like net_flow returns.
+
+    Each row is (station, day in September, window, departures, arrivals).
+    """
+    flow = pd.DataFrame(rows, columns=["station", "date", "window", "departures", "arrivals"])
+    flow["net_flow"] = flow["departures"] - flow["arrivals"]
+    return flow
+
+
+def test_average_flow_divides_by_all_weekdays():
+    # A has trips on 2 of the 4 days. The other 2 days count as 0.
+    flow = make_flow(
+        [("A", 3, "morning", 50, 10), ("A", 4, "morning", 30, 10), ("A", 3, "evening", 0, 20)]
+    )
+
+    averages = average_flow(flow, weekdays=4).set_index(["station", "window"])
+
+    assert averages.loc[("A", "morning"), ["departures", "arrivals", "net_flow"]].tolist() == [20, 5, 15]
+    assert averages.loc[("A", "evening"), ["departures", "arrivals", "net_flow"]].tolist() == [0, 5, -5]
+    assert averages.loc[("A", "morning"), "share"] == pytest.approx(60 / 100)
+    assert averages.loc[("A", "evening"), "share"] == -1
+
+
+@pytest.mark.parametrize("arrivals, eligible", [(196, False), (197, True), (198, True)])
+def test_average_flow_needs_ten_uses_per_weekday(arrivals, eligible):
+    # 3 departures + 197 arrivals over 20 weekdays is exactly 10 per day.
+    flow = make_flow([("A", 3, "morning", 3, arrivals)])
+
+    assert average_flow(flow, weekdays=20)["eligible"].tolist() == [eligible]
+
+
+def test_average_flow_decides_eligibility_for_each_window():
+    flow = make_flow([("A", 3, "morning", 20, 0), ("A", 3, "evening", 5, 0)])
+
+    averages = average_flow(flow, weekdays=1).set_index("window")
+
+    assert averages["eligible"].to_dict() == {"morning": True, "evening": False}
+
+
+def test_top_stations_ranks_eligible_stations_in_one_window():
+    flow = make_flow(
+        [
+            ("loses most", 3, "morning", 50, 10),
+            ("loses some", 3, "morning", 30, 20),
+            ("balanced", 3, "morning", 40, 40),
+            ("gains some", 3, "morning", 20, 30),
+            ("gains most", 3, "morning", 10, 50),
+            ("too quiet", 3, "morning", 9, 0),
+            ("other window", 3, "evening", 90, 0),
+        ]
+    )
+
+    losing, gaining = top_stations(average_flow(flow, weekdays=1), "morning", count=2)
+
+    assert losing["station"].tolist() == ["loses most", "loses some"]
+    assert gaining["station"].tolist() == ["gains most", "gains some"]
+
+
+def test_top_stations_never_lists_a_quiet_station():
+    flow = make_flow([("busy", 3, "morning", 6, 5), ("too quiet", 3, "morning", 9, 0)])
+
+    losing, _ = top_stations(average_flow(flow, weekdays=1), "morning")
+
+    assert losing["station"].tolist() == ["busy"]
