@@ -1,0 +1,58 @@
+case,group,name_1,name_2,distance_m,uses_1,uses_2,name_1_last_used,name_2_first_used,days_both_used,decision
+1,"one name, two places",de la Porte de Québec / St-André,de la Porte de Québec / St-André,0,553,3332,09-05 11:59,09-05 14:25,1,merge
+2,"one name, two places",Métro de l'Église (Ross / de l'Église),Métro de l'Église (Ross / de l'Église),5,1274,4457,09-10 09:45,09-10 15:07,1,merge
+3,"one name, two places",Regina / de Verdun,Regina / de Verdun,7,1197,2853,09-10 14:19,09-10 14:40,1,merge
+4,"one name, two places",Métro Atwater (Atwater / Ste-Catherine),Métro Atwater (Atwater / Ste-Catherine),9,4626,12771,09-09 13:53,09-09 13:58,1,merge
+5,"one name, two places",Campus MIL (Outremont / Thérèse-Lavoie Roux),Campus MIL (Outremont / Thérèse-Lavoie Roux),14,2461,3025,09-13 05:31,09-13 06:25,1,merge
+6,"one name, two places",Wellington / 3e avenue,Wellington / 3e avenue,17,4187,181,09-19 13:51,09-19 14:04,1,merge
+7,"one name, two places",1ère avenue / St-Zotique,1ère avenue / St-Zotique,21,72,580,09-24 13:59,09-24 14:18,1,merge
+8,"one name, two places",Louis-Hémon / Rosemont,Louis-Hémon / Rosemont,26,2680,1359,09-20 13:56,09-20 14:11,1,merge
+9,"one name, two places",Sherbrooke / Benny,Sherbrooke / Benny,36,76,2067,09-14 05:55,09-14 06:38,1,merge
+10,"one name, two places",de Bullion / St-Joseph,de Bullion / St-Joseph,37,214,2855,09-03 13:33,09-03 14:13,1,merge
+11,"one name, two places",3e avenue / Wellington,3e avenue / Wellington,46,558,1098,09-23 13:55,09-23 14:45,1,merge
+12,"one name, two places",Ste-Émilie / Sir-Georges-Etienne-Cartier,Ste-Émilie / Sir-Georges-Etienne-Cartier,48,1292,5030,09-07 04:16,09-07 06:57,1,merge
+13,"one name, two places",Industriel / Louis-J.-Lafortune,Industriel / Louis-J.-Lafortune,63,4,30,09-04 06:21,09-10 08:37,0,merge
+14,"one name, two places",de la Cathédrale / St-Jacques,de la Cathédrale / St-Jacques,97,142,1033,09-03 13:54,09-03 14:40,1,merge
+15,"two names, same place",1ere avenue / Jean-Talon,1ère avenue / Jean-Talon,0,2389,582,09-25 01:28,09-25 06:39,1,merge
+16,"two names, same place",1ère  avenue / St-Zotique,1ère avenue / St-Zotique,0,2022,652,09-23 13:14,09-23 14:28,1,merge
+17,"two names, same place",22e avenue / Everett),22e avenue / Everett,0,11,334,09-23 22:32,09-24 07:44,0,merge
+18,"two names, same place",Campus MIL (Outremont / Thérèse-Lavoie Roux),Campus MIL (Thérèse-Lavoie Roux / Outremont),0,5486,125,09-26 13:43,09-26 14:06,1,merge
+19,"two names, same place",Champlain / Ste-Catherine,de Champlain / Ste-Catherine,0,109,2651,09-12 10:54,09-12 11:02,1,merge
+20,"two names, same place",Métro Fabre ( Fabre / Bélanger ),Fabre / Bélanger,0,62,2034,09-05 11:27,09-05 14:52,1,merge
+21,"two names, same place",de la Gauchetière / Mansfield,Gare Centrale (de la Gauchetière / Mansfield),0,355,53,09-30 13:59,09-30 14:11,1,merge
+22,"two names, same place",Parc du Pélican (1ere Ave / Masson),Parc du Pélican (1ère Ave / Masson),0,6855,1472,09-25 00:39,09-25 07:20,1,merge
+23,"two names, same place",de la Porte de Québec / St-André,de la Porte de Québec/St-André,0,3885,9,09-30 23:39,09-05 12:03,1,merge
+24,"two names, same place",s Émile-Duployé / Rachel,Émile-Duployé / Rachel,0,818,12108,09-03 14:00,09-03 14:03,1,merge
+25,handover within 150 m,Benny / Sherbrooke,Sherbrooke / Benny,9,1445,2143,09-13 12:18,09-13 14:18,1,merge
+26,handover within 150 m,de Kent / Hudson,Hudson / de Kent,13,2537,316,09-27 13:43,09-27 14:15,1,merge
+27,handover within 150 m,Wellington / 3e avenue,3e avenue / Wellington,19,4368,1656,09-20 13:39,09-20 14:22,1,merge
+28,handover within 150 m,8e avenue / Beaubien,Beaubien / 8e avenue,19,1347,2530,09-12 13:48,09-12 14:42,1,merge
+29,handover within 150 m,Dollard / Van Horne,Van Horne / Dollard,46,4291,854,09-25 13:15,09-25 14:08,1,merge
+30,handover within 150 m,Graham / Laird,Dunkirk / Laird,70,524,1379,09-09 13:41,09-09 14:22,1,merge
+31,handover within 150 m,de Melrose / Sherbrooke,Wilson / Sherbrooke,76,948,1347,09-13 14:06,09-13 15:01,1,merge
+32,handover within 150 m,de l'Église / Bannantyne,Lanouette / de l'Église,76,1125,2466,09-10 13:42,09-10 15:37,1,merge
+33,handover within 150 m,Ste-Famille / Sherbrooke,Jeanne-Mance / Sherbrooke,86,9041,1657,09-25 14:01,09-25 13:59,1,merge
+34,handover within 150 m,Alexandre-DeSève / Ste-Catherine,Champlain / Ste-Catherine,89,1291,109,09-11 14:08,09-11 14:08,1,merge
+35,handover within 150 m,Argyle / de Verdun,Melrose / de Verdun,97,2592,434,09-25 14:15,09-25 14:32,1,merge
+36,handover within 150 m,St-Jacques / Gauvin,Notre-Dame / Gauvin,101,3924,827,09-19 13:34,09-19 14:24,1,merge
+37,handover within 150 m,Du Quesne / de Marseille,de Marseille / de la Pépinière,102,1214,647,09-18 23:36,09-19 06:43,0,merge
+38,handover within 150 m,10e avenue / Masson,9e avenue / Masson,105,5776,2452,09-20 14:06,09-20 14:05,1,merge
+39,handover within 150 m,de la Gauchetière / Robert-Bourassa,de la Gauchetière / Mansfield,105,3832,355,09-26 15:20,09-26 14:06,1,merge
+40,handover within 150 m,Wolfe / Ontario,Atateken / du Square Amherst,107,1687,5370,09-09 13:17,09-09 14:06,1,merge
+41,handover within 150 m,Pierce / Maisonneuve,Pierce / Ste-Catherine,111,9990,941,09-26 14:08,09-26 14:06,1,merge
+42,handover within 150 m,Wellington / Gordon,Rielle / Wellington,111,6413,2654,09-19 14:12,09-19 13:58,1,merge
+43,handover within 150 m,Coffee / Elmhurst,Patricia / Sherbrooke,113,139,1593,09-03 14:20,09-03 15:09,1,merge
+44,handover within 150 m,Louis-Hébert / de Bellechasse,des Écores / de Bellechasse,114,2540,2048,09-16 13:33,09-16 14:02,1,merge
+45,handover within 150 m,Prince-Arthur / St-Urbain,Prince-Arthur / Ste-Famille,127,5757,2735,09-20 13:45,09-20 14:07,1,merge
+46,handover within 150 m,16e avenue / Jean-Talon,14e avenue / Jean-Talon,140,377,1608,09-06 13:55,09-06 14:05,1,merge
+47,handover at 150-300 m,Ste-Catherine / St-Denis,Berri / de Maisonneuve,176,5320,1494,09-24 14:14,09-24 14:01,1,keep
+48,handover at 150-300 m,Wellington / de l'Église,Hickson / Wellington,191,5374,1988,09-19 11:56,09-20 09:53,0,keep
+49,handover at 150-300 m,Henri-Julien / du Mont-Royal,Rivard / du Mont-Royal,205,839,16954,09-03 14:29,09-03 13:58,1,keep
+50,handover at 150-300 m,Hochelaga / Chapleau,du Havre / Hochelaga,213,1284,1777,09-12 10:52,09-12 11:14,1,keep
+51,handover at 150-300 m,Parc Joseph-Robin (18e avenue / Everett),22e avenue / Everett),275,1503,11,09-23 09:32,09-23 15:04,1,keep
+52,handover at 150-300 m,de la Roche / de Bellechasse,Christophe-Colomb / Beaubien,294,3014,1225,09-18 14:07,09-18 14:06,1,keep
+53,"close, both in use",de Maisonneuve / Mansfield (sud-est),de Maisonneuve / Mansfield (nord),11,7339,4783,09-30 23:31,09-01 06:51,30,keep
+54,"close, both in use",St-Denis / Ste-Catherine,Ste-Catherine / St-Denis,18,10895,5320,09-30 23:37,09-01 00:22,24,keep
+55,"close, both in use",Drummond / Ste-Catherine,Ste-Catherine / Drummond,21,6843,3092,09-30 23:52,09-01 00:44,30,keep
+56,"close, both in use",Bishop / Ste-Catherine,Ste-Catherine / Bishop,23,5633,4690,09-30 23:34,09-01 00:46,30,keep
+57,"close, both in use",Calixa-Lavallée / Rachel 2,Calixa-Lavallée / Rachel,23,4333,7379,09-30 23:45,09-01 00:30,30,keep

@@ -24,6 +24,7 @@ The result is one sentence (it held, partly held, or did not hold) backed by a r
 
 | Term | Meaning |
 |---|---|
+| Station | One or more names in the file. Names are merged when they were used at exactly the same place, or when they are at most 150 m apart and one started as the other stopped (an overlap of up to 2 hours is allowed). One name at several places is one station. The most used name is kept. Decided 2026-12-31, from September only. |
 | Net flow | Departures minus arrivals, for one station in one window. **Positive means the station lost bikes.** Label charts "bikes lost" and "bikes gained", because the sign is easy to misread. |
 | Average net flow | Total net flow divided by **all** counted weekdays in the month. A weekday with no trips counts as 0. |
 | Net flow share | Net flow divided by (departures + arrivals). Shows whether a big gap only means a big station. |
@@ -42,7 +43,7 @@ Departures use the start time. Arrivals use the end time. One trip can therefore
 - **Not in the file:** station ID, member type, truck moves, riders who found no bike.
 - **Missing values in September:** 11,847 trips have no end station, coordinates or time. No start values are missing.
 - **Very short and long trips are still in the file.** The source says trips under 1 minute or over 2 hours are excluded, but September has 30,236 under 1 minute (29,099 of them back to the same station) and 5,321 over 2 hours. Both are dropped, which applies the source's own rule (decided 2026-12-31, from September only). Trips of exactly 1 minute or 2 hours stay.
-- **Not a real station:** `Cyclo PBSC`, with coordinates 0, 0, ends 3 September trips. Handle it in 2B.
+- **Not a real station:** `Cyclo PBSC`, with coordinates 0, 0, ends 3 September trips. All 3 lasted over 2 hours, so cleaning already drops them.
 
 **Month boundaries, in raw milliseconds.** Months start at midnight in Montreal, which is 04:00 UTC. Filter on these when saving a month, or four hours of trips land in the wrong month.
 
@@ -86,6 +87,7 @@ BIXI/
 ├── src/bixi/           # load, clean, net_flow, compare
 ├── test_bixi.py
 ├── analysis.ipynb      # the story: calls bixi, shows charts
+├── station_decisions.csv   # every suspect station name, with its decision
 ├── figures/
 ├── data/               # never committed
 └── AGENTS.md, CLAUDE.md   # for AI agents, local only, never committed
@@ -138,7 +140,7 @@ Five stages, split into 11 steps. Hours are caps, not estimates, and total 30. A
 | **3A. Compute net flow** | One function: trips in, one row per station, date and window out | Tests pass on a tiny made-up table with known answers, and the windows are final | 3 h |
 | **3B. Rank stations** | Average, apply eligibility, rank by net flow, show share beside it | You have top 10 losing and gaining lists for both windows, and one station matches a count done by hand | 3 h |
 | **4A. Freeze the rules** | Run the September yardstick, check that the windows, eligibility and cleaning rules are written down | Commit tagged `rules-frozen`, with no October net flow computed yet | 3 h |
-| **4B. Run October** | Same functions, new month | One table shows all measures, both windows, next to the baseline and yardstick | 3 h |
+| **4B. Run October** | Same functions, new month. Match station names on September and October together, so that a station renamed between the months still counts as one. | One table shows all measures, both windows, next to the baseline and yardstick | 3 h |
 | **4C. Reach a verdict** | Apply pass marks, run the two side checks | One sentence states held, partly held or did not hold, with its numbers | 2 h |
 | **5A. Write the README** | Question, answer, 3 charts, limits, BIXI credit | Someone reading only the first screen learns the question and the answer | 4 h |
 | **5B. Prove it repeats** | Restart and run all from a fresh clone | It runs without errors and gives the README's numbers, and a friend can explain the finding after two minutes | 2 h |
