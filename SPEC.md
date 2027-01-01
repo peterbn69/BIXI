@@ -28,7 +28,7 @@ The result is one sentence (it held, partly held, or did not hold) backed by a r
 | Net flow | Departures minus arrivals, for one station in one window. **Positive means the station lost bikes.** Label charts "bikes lost" and "bikes gained", because the sign is easy to misread. |
 | Average net flow | Total net flow divided by **all** counted weekdays in the month. A weekday with no trips counts as 0. |
 | Net flow share | Net flow divided by (departures + arrivals). Shows whether a big gap only means a big station. |
-| Morning, evening | 07:00-10:00 and 16:00-19:00 Montreal time. Start included, end excluded. The morning window is final (decided 2026-12-31, after September's hourly chart). The evening one can be adjusted once, using September only, in 3A. |
+| Morning, evening | 07:00-10:00 and 16:00-19:00 Montreal time. Start included, end excluded. Both windows are final, decided from September only: morning on 2026-12-31, evening on 2027-01-01. |
 | Counted weekdays | September: 20 (21 minus Labour Day, Sept 2). October: 22 (23 minus Thanksgiving, Oct 14). |
 | Eligible station | At least 10 departures + arrivals per counted weekday in that window, in September *(proposed)*. Stops tiny stations from distorting shares and rank correlation. |
 

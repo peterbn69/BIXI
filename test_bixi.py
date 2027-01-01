@@ -2,6 +2,7 @@ import pandas as pd
 import pytest
 
 from bixi.clean import clean, is_counted_weekday
+from bixi.flow import net_flow
 from bixi.load import COLUMNS, load_month, month_bounds
 from bixi.stations import find_stations, merge_stations
 
@@ -312,4 +313,132 @@ def test_merge_stations_adds_columns_and_keeps_every_trip():
     assert merged["STARTSTATION"].tolist() == ["Rachel", "Berri"]
     assert merged["ENDSTATION"].tolist() == ["Berri", "Rachel"]
     pd.testing.assert_frame_equal(merged[before.columns], before)
+    pd.testing.assert_frame_equal(trips, before)
+
+
+def make_flow_trips(rows):
+    """Build trips like merge_stations returns.
+
+    Each row is (start station, end station, start time, end time), with times
+    in September written as "day hour:minute".
+    """
+
+    def times(column):
+        texts = [f"2024-09-{row[column]}" for row in rows]
+        return pd.to_datetime(texts, format="ISO8601").tz_localize("America/Toronto")
+
+    return pd.DataFrame(
+        {
+            "STARTSTATION": [row[0] for row in rows],
+            "ENDSTATION": [row[1] for row in rows],
+            "START": times(2),
+            "END": times(3),
+        }
+    )
+
+
+def flow_by_key(trips):
+    """Run net_flow and return {(station, day, window): (departures, arrivals, net flow)}."""
+    flow = net_flow(trips)
+    days = pd.to_datetime(flow["date"]).dt.day
+    keys = list(zip(flow["station"], days, flow["window"]))
+    assert len(keys) == len(set(keys)), "a station, date and window appears twice"
+    return dict(zip(keys, zip(flow["departures"], flow["arrivals"], flow["net_flow"])))
+
+
+def test_net_flow_matches_a_count_done_by_hand():
+    trips = make_flow_trips(
+        [
+            # Tuesday morning: A loses two bikes and gets one back.
+            ("A", "B", "03 08:00", "03 08:10"),
+            ("A", "B", "03 08:30", "03 08:40"),
+            ("B", "A", "03 09:00", "03 09:10"),
+            # Tuesday evening: one bike goes from B to A.
+            ("B", "A", "03 17:00", "03 17:10"),
+            # Wednesday morning: one bike goes from A to B.
+            ("A", "B", "04 08:00", "04 08:10"),
+        ]
+    )
+
+    assert flow_by_key(trips) == {
+        ("A", 3, "morning"): (2, 1, 1),
+        ("B", 3, "morning"): (1, 2, -1),
+        ("A", 3, "evening"): (0, 1, -1),
+        ("B", 3, "evening"): (1, 0, 1),
+        ("A", 4, "morning"): (1, 0, 1),
+        ("B", 4, "morning"): (0, 1, -1),
+    }
+
+
+def test_net_flow_places_each_end_of_a_trip_by_its_own_time():
+    trips = make_flow_trips(
+        [
+            ("leaves in window", "arrives too late", "03 09:50", "03 10:05"),
+            ("leaves too early", "arrives in window", "03 15:50", "03 16:05"),
+        ]
+    )
+
+    assert flow_by_key(trips) == {
+        ("leaves in window", 3, "morning"): (1, 0, 1),
+        ("arrives in window", 3, "evening"): (0, 1, -1),
+    }
+
+
+@pytest.mark.parametrize(
+    "time, window",
+    [
+        ("06:59:59.999", None),
+        ("07:00:00", "morning"),
+        ("09:59:59.999", "morning"),
+        ("10:00:00", None),
+        ("15:59:59.999", None),
+        ("16:00:00", "evening"),
+        ("18:59:59.999", "evening"),
+        ("19:00:00", None),
+    ],
+)
+def test_net_flow_includes_the_window_start_but_not_its_end(time, window):
+    # The second trip only makes sure the table is never empty.
+    trips = make_flow_trips(
+        [("A", "B", f"03 {time}", "03 23:00"), ("other", "B", "04 08:00", "04 23:00")]
+    )
+
+    expected = {("other", 4, "morning"): (1, 0, 1)}
+    if window:
+        expected[("A", 3, window)] = (1, 0, 1)
+    assert flow_by_key(trips) == expected
+
+
+def test_net_flow_ignores_weekends_and_holidays():
+    trips = make_flow_trips(
+        [
+            ("Sunday", "B", "01 08:00", "01 08:10"),
+            ("Labour Day", "B", "02 08:00", "02 08:10"),
+            ("Tuesday", "B", "03 08:00", "03 08:10"),
+            ("Saturday", "B", "07 17:00", "07 17:10"),
+        ]
+    )
+
+    assert flow_by_key(trips) == {
+        ("Tuesday", 3, "morning"): (1, 0, 1),
+        ("B", 3, "morning"): (0, 1, -1),
+    }
+
+
+def test_net_flow_is_zero_for_a_round_trip():
+    trips = make_flow_trips([("A", "A", "03 08:00", "03 08:30")])
+
+    assert flow_by_key(trips) == {("A", 3, "morning"): (1, 1, 0)}
+
+
+def test_net_flow_returns_whole_numbers_and_leaves_the_trips_alone():
+    trips = make_flow_trips([("A", "B", "03 08:00", "03 08:10")])
+    before = trips.copy()
+
+    flow = net_flow(trips)
+
+    columns = ["station", "date", "window", "departures", "arrivals", "net_flow"]
+    assert flow.columns.tolist() == columns
+    for column in ["departures", "arrivals", "net_flow"]:
+        assert pd.api.types.is_integer_dtype(flow[column])
     pd.testing.assert_frame_equal(trips, before)
